@@ -62,11 +62,14 @@ export default function Hero() {
           </motion.div>
           <motion.div variants={fade} className="mt-11 border-t border-border/70 pt-5">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Kekuatan utama</p>
-            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-foreground/85">
-              <span>Software Engineering &amp; Development</span>
-              <span>Database Management &amp; Administration</span>
-              <span>Data Processing &amp; ETL</span>
-              <span>Analytical Thinking &amp; Problem Solving</span>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-foreground/85 md:flex-nowrap md:gap-x-6">
+              <span className="whitespace-nowrap">Software Engineering &amp; Development</span>
+              <span className="hidden text-border md:inline">|</span>
+              <span className="whitespace-nowrap">Database Management &amp; Administration</span>
+              <span className="hidden text-border md:inline">|</span>
+              <span className="whitespace-nowrap">Data Processing &amp; ETL</span>
+              <span className="hidden text-border md:inline">|</span>
+              <span className="whitespace-nowrap">Analytical Thinking &amp; Problem Solving</span>
             </div>
           </motion.div>
         </motion.div>
