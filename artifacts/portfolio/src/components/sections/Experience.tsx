@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, BriefcaseBusiness, ClipboardCheck, FileText, UsersRound } from "lucide-react";
+import { ArrowUpRight, Award, BriefcaseBusiness, ClipboardCheck, FileText, UsersRound } from "lucide-react";
+import PdfPreviewDialog from "@/components/PdfPreviewDialog";
 
 const experienceGroups = [
   {
@@ -8,7 +10,7 @@ const experienceGroups = [
       {
         role: "Software Engineer Intern",
         organization: "PT Padepokan Tujuh Sembilan",
-        period: "Agustus–November 2026",
+        period: "Agustus hingga November 2026",
         icon: BriefcaseBusiness,
         points: [
           "Berkontribusi dalam siklus pengembangan sistem, mulai dari analisis kebutuhan, implementasi fitur, hingga pengujian fungsional.",
@@ -20,12 +22,37 @@ const experienceGroups = [
     ],
   },
   {
+    title: "Sertifikasi",
+    entries: [
+      {
+        role: "Sertifikat Kompetensi BNSP: Database Administrator",
+        organization: "Lembaga Sertifikasi Profesi Universitas Bina Sarana Informatika",
+        period: "Oktober 2026",
+        icon: Award,
+        meta: "Bidang Kompetensi: Data Management",
+        href: "/sertifikat-bnsp-database-administrator.pdf",
+        linkLabel: "Lihat sertifikat",
+        points: [],
+      },
+      {
+        role: "Database System: Predikat Pramahir",
+        organization: "PT Netkrom Solusindo",
+        period: "23 Juli 2025",
+        icon: Award,
+        meta: "Predikat: Pramahir",
+        href: "/sertifikat-database-system-predikat-pramahir.pdf",
+        linkLabel: "Lihat sertifikat",
+        points: [],
+      },
+    ],
+  },
+  {
     title: "Organisasi & Kepemimpinan",
     entries: [
       {
         role: "Wakil Presiden",
         organization: "BEM Universitas Bina Sarana Informatika",
-        period: "2026–2027",
+        period: "2026 sampai 2027",
         icon: UsersRound,
         points: [
           "Mendukung perencanaan dan pelaksanaan program kerja organisasi.",
@@ -36,7 +63,7 @@ const experienceGroups = [
       {
         role: "Sekretaris",
         organization: "UKM Bahasa Inggris & Jepang",
-        period: "2025–2026",
+        period: "2025 sampai 2026",
         icon: ClipboardCheck,
         points: [
           "Mengelola administrasi dan dokumentasi organisasi secara terstruktur.",
@@ -45,7 +72,7 @@ const experienceGroups = [
         ],
       },
       {
-        role: "Ketua Pelaksana — BSI Flash",
+        role: "Ketua Pelaksana BSI Flash",
         organization: "Kegiatan kampus",
         period: "2026",
         icon: UsersRound,
@@ -90,82 +117,138 @@ const experienceGroups = [
 ];
 
 export default function Experience() {
+  const [preview, setPreview] = useState<{ src: string; title: string; subtitle: string } | null>(null);
+  const [activeGroup, setActiveGroup] = useState(0);
+  const group = experienceGroups[activeGroup];
+
   return (
-    <section id="experience" className="section-rule py-24 md:py-28">
+    <section id="experience" className="section-rule py-20 md:py-24">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="mb-12">
-          <p className="eyebrow mb-4">Perjalanan profesional</p>
-          <h2 className="font-serif text-4xl font-semibold tracking-[-0.04em] text-foreground md:text-5xl">Pengalaman</h2>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-            Pengalaman magang, kepemimpinan, dan pengabdian yang membentuk kemampuan koordinasi, administrasi, serta pengembangan sistem.
-          </p>
+        <div className="mb-10 grid gap-5 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <p className="eyebrow mb-4">Perjalanan karier</p>
+            <h2 className="font-serif text-4xl font-semibold tracking-[-0.04em] text-foreground md:text-5xl">Pengalaman</h2>
+            <p className="mt-4 max-w-xl text-left text-sm leading-6 text-muted-foreground md:text-justify">
+              Rekam jejak magang, sertifikasi, kepemimpinan, dan pengabdian yang membentuk cara saya bekerja secara terstruktur dan kolaboratif.
+            </p>
+          </div>
+          <p className="text-xs text-muted-foreground md:text-right">Pilih kategori untuk melihat detail</p>
         </div>
 
-        <div className="space-y-12">
-          {experienceGroups.map((group, groupIndex) => (
-            <section key={group.title} aria-labelledby={`experience-group-${groupIndex}`}>
-              <div className="mb-5 flex items-center gap-4 border-b border-border pb-3">
-                <h3 id={`experience-group-${groupIndex}`} className="font-serif text-2xl font-semibold tracking-tight text-foreground">
-                  {group.title}
-                </h3>
-                <span className="h-px flex-1 bg-border/70" aria-hidden="true" />
-              </div>
+        <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Kategori pengalaman">
+          {experienceGroups.map((item, index) => {
+            const active = index === activeGroup;
+            return (
+              <button
+                key={item.title}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls={`experience-panel-${index}`}
+                id={`experience-tab-${index}`}
+                onClick={() => setActiveGroup(index)}
+                className={`inline-flex min-h-11 items-center rounded-sm border px-4 py-2.5 text-xs font-semibold transition-all ${
+                  active
+                    ? "border-primary/50 bg-primary/10 text-primary shadow-[inset_0_1px_0_hsl(var(--foreground)/0.06)]"
+                    : "border-foreground/10 bg-card/40 text-muted-foreground hover:text-foreground"
+                }`}
+                data-testid={`tab-experience-${index}`}
+              >
+                {item.title}
+                <span className={`ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-sm px-1.5 text-[0.65rem] ${active ? "bg-primary/15 text-primary" : "bg-foreground/5 text-muted-foreground"}`}>
+                  {item.entries.length}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-              <div className="space-y-4">
-                {group.entries.map((item, index) => {
-                  const Icon = item.icon;
-                  return (
-                    <motion.article
-                      key={item.role + item.organization}
-                      initial={{ opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.15) }}
-                      className="border border-border bg-card/45 p-5 md:p-7"
-                      data-testid={`experience-${groupIndex}-${index}`}
-                    >
-                      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                        <div className="flex gap-3">
-                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-primary/35 text-primary">
-                            <Icon size={16} aria-hidden="true" />
-                          </span>
-                          <div>
-                            <h4 className="text-base font-semibold leading-snug text-foreground md:text-lg">{item.role}</h4>
-                            <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">{item.organization}</p>
-                          </div>
-                        </div>
-                        <span className="ml-12 self-start border border-border px-3 py-1.5 text-xs text-muted-foreground sm:ml-0">
-                          {item.period}
-                        </span>
-                      </div>
-
-                      <ul className="mt-5 grid gap-x-8 gap-y-2 sm:grid-cols-2 sm:pl-12">
-                        {item.points.map((point) => (
-                          <li key={point} className="flex gap-2 text-sm leading-6 text-muted-foreground">
-                            <span className="mt-[0.58rem] h-1 w-1 shrink-0 bg-primary" aria-hidden="true" />
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-
-                      {"href" in item && item.href && (
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-primary transition-colors hover:text-foreground sm:ml-12"
-                        >
-                          Lihat publikasi <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
+        <motion.div
+          key={group.title}
+          id={`experience-panel-${activeGroup}`}
+          role="tabpanel"
+          aria-labelledby={`experience-tab-${activeGroup}`}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="space-y-4"
+        >
+          {group.entries.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <article
+                key={item.role + item.organization}
+                className="border border-foreground/10 bg-card/55 p-5 shadow-[inset_0_1px_0_hsl(var(--foreground)/0.04)] backdrop-blur-sm md:p-7"
+                data-testid={`experience-${activeGroup}-${index}`}
+              >
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                  <div className="flex gap-3">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-primary/35 bg-primary/5 text-primary">
+                      <Icon size={16} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="text-base font-semibold leading-snug text-foreground md:text-lg">{item.role}</h3>
+                      <p className="mt-1 max-w-3xl text-left text-sm leading-6 text-muted-foreground md:text-justify">{item.organization}</p>
+                      {"meta" in item && item.meta && (
+                        <p className="mt-2 inline-flex border border-primary/35 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+                          {item.meta}
+                        </p>
                       )}
-                    </motion.article>
-                  );
-                })}
-              </div>
-            </section>
-          ))}
-        </div>
+                    </div>
+                  </div>
+                  <span className="ml-12 self-start whitespace-nowrap border border-foreground/10 bg-background/20 px-3 py-1.5 text-xs text-muted-foreground sm:ml-0">
+                    {item.period}
+                  </span>
+                </div>
+
+                {item.points.length > 0 && (
+                  <ul className="mt-5 grid gap-x-8 gap-y-2 sm:grid-cols-2 sm:pl-12">
+                    {item.points.map((point) => (
+                      <li key={point} className="flex gap-2 text-sm leading-6 text-muted-foreground">
+                        <span className="mt-[0.58rem] h-1 w-1 shrink-0 bg-primary" aria-hidden="true" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {"href" in item && item.href && (
+                  item.href.startsWith("/") ? (
+                    <button
+                      type="button"
+                      onClick={() => setPreview({ src: item.href, title: item.role, subtitle: item.organization })}
+                      className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-primary transition-colors hover:text-foreground sm:ml-12"
+                      data-testid={`button-preview-${activeGroup}-${index}`}
+                    >
+                      {"linkLabel" in item && item.linkLabel ? item.linkLabel : "Lihat dokumen"}{" "}
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-primary transition-colors hover:text-foreground sm:ml-12"
+                    >
+                      {"linkLabel" in item && item.linkLabel ? item.linkLabel : "Lihat publikasi"}{" "}
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  )
+                )}
+              </article>
+            );
+          })}
+        </motion.div>
       </div>
+
+      <PdfPreviewDialog
+        open={!!preview}
+        onClose={() => setPreview(null)}
+        src={preview?.src ?? ""}
+        title={preview?.title ?? ""}
+        subtitle={preview?.subtitle}
+        fitPage
+      />
     </section>
   );
 }

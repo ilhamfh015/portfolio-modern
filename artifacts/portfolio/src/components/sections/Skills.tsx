@@ -9,19 +9,19 @@ const groups = [
   { title: "Backend & API", icon: GitBranch, skills: ["Spring Boot", "REST API", "API Integration", "API Testing"] },
   { title: "Basis data", icon: Database, skills: ["PostgreSQL", "MySQL", "SQL", "Database Management System", "Data Migration"] },
   { title: "Tools pengembangan", icon: ChartNoAxesColumnIncreasing, skills: ["Git", "GitHub", "GitLab", "DBeaver", "Swagger/OpenAPI", "Docker"] },
-  { title: "Kompetensi profesional", icon: BriefcaseBusiness, lead: true, skills: ["Analytical Thinking", "Problem Solving", "Attention to Detail", "Time Management", "Communication", "Coordination", "Teamwork"] },
+  { title: "Kompetensi kerja", icon: BriefcaseBusiness, lead: true, skills: ["Analytical Thinking", "Problem Solving", "Attention to Detail", "Time Management", "Communication", "Coordination", "Teamwork"] },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-rule py-24 md:py-28">
+    <section id="skills" className="section-rule py-20 md:py-24">
       <div className="container mx-auto px-6 md:px-12">
         <div className="mb-12 grid gap-5 md:grid-cols-[1fr_0.7fr] md:items-end">
           <div>
             <p className="eyebrow mb-4">Keahlian</p>
             <h2 className="font-serif text-4xl font-semibold tracking-[-0.04em] text-foreground md:text-5xl">Kerja rapi. Data terjaga.</h2>
           </div>
-          <p className="max-w-md text-sm leading-6 text-muted-foreground md:justify-self-end">
+          <p className="max-w-md text-left text-sm leading-6 text-muted-foreground md:justify-self-end md:text-justify">
             Kompetensi administrasi, pengolahan data, dan pengembangan software mendukung dua jalur karier yang saya minati.
           </p>
         </div>
@@ -46,7 +46,7 @@ export default function Skills() {
                   </div>
                   <div className="flex flex-wrap gap-x-2 gap-y-2">
                     {group.skills.map((skill) => (
-                      <span key={skill} className={`rounded-sm border px-3 py-1.5 text-xs ${group.lead ? "border-primary/35 bg-primary/[0.07] font-medium text-foreground" : "border-border bg-card/50 text-muted-foreground"}`}>
+                      <span key={skill} className={`rounded-sm border px-3 py-1.5 text-xs ${group.lead ? "border-primary/35 bg-primary/[0.07] font-medium text-foreground" : "border-foreground/10 glass text-muted-foreground"}`}>
                         {skill}
                       </span>
                     ))}

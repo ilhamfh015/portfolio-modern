@@ -16,9 +16,16 @@ export default function Footer() {
           <p className="mt-1 text-xs text-muted-foreground">&copy; {year} Ilham Farhanul Hakim. Hak cipta dilindungi.</p>
         </div>
         <div className="flex items-center gap-2">
-          <a href="/CV_Ilham_Farhanul_Hakim.pdf" download="CV_Ilham_Farhanul_Hakim.pdf" className="mr-2 px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-primary" data-testid="footer-download-cv">Unduh CV</a>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-cv-dialog"))}
+            className="mr-2 inline-flex min-h-11 items-center rounded-sm border border-foreground/10 px-4 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+            data-testid="footer-view-cv"
+          >
+            Lihat CV
+          </button>
           {socials.map(({ icon: Icon, ...social }) => (
-            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} data-testid={`footer-social-${social.label.toLowerCase()}`} className="flex h-9 w-9 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary">
+            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} data-testid={`footer-social-${social.label.toLowerCase()}`} className="flex h-11 w-11 items-center justify-center border border-foreground/10 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary">
               <Icon size={16} />
             </a>
           ))}
