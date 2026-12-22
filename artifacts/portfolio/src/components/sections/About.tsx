@@ -17,7 +17,7 @@ export default function About() {
             Di balik kode dan data
           </h2>
           <p className="mt-6 max-w-2xl text-left text-base leading-7 text-muted-foreground md:text-justify">
-            Saya memiliki pengalaman dalam siklus pengembangan sistem, mulai dari analisis kebutuhan, implementasi fitur, hingga pengujian, serta pengelolaan data dan dokumen. Saya terbuka untuk berkarier di bidang software development maupun administrasi dan dukungan operasional, dengan pendekatan kerja yang analitis, teliti, dan terstruktur.
+            Saya memiliki pengalaman dalam siklus pengembangan sistem, mulai dari analisis kebutuhan, implementasi fitur, hingga pengujian, serta pengelolaan data dan dokumen. Saya juga memanfaatkan AI Agent untuk mendukung analisis data dan otomatisasi alur kerja. Saya terbuka untuk berkarier di bidang software development maupun administrasi dan dukungan operasional, dengan pendekatan kerja yang analitis, teliti, dan terstruktur.
           </p>
           <div className="mt-9 flex items-start gap-4 border-l-2 border-primary pl-5">
             <MapPin className="mt-1 shrink-0 text-secondary" size={18} />

@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { BriefcaseBusiness, ChartNoAxesColumnIncreasing, Code2, Database, Files, GitBranch, Layers3, UsersRound } from "lucide-react";
+import { Bot, BriefcaseBusiness, ChartNoAxesColumnIncreasing, Code2, Database, Files, GitBranch, Layers3, UsersRound } from "lucide-react";
 
 const groups = [
   { title: "Administrasi & produktivitas", icon: Files, lead: true, skills: ["Microsoft Excel", "Microsoft Word", "Document Management"] },
-  { title: "Analisis & pemrosesan data", icon: Database, lead: true, skills: ["Power BI", "Data Processing", "Data Management", "ETL", "Pentaho Data Integration (Kettle)"] },
+  { title: "Analisis & pemrosesan data", icon: Database, lead: true, skills: ["Power BI", "Data Processing", "Data Management", "ETL", "Pentaho Data Integration (Kettle)", "Data Classification", "IBM Granite"] },
+  { title: "AI & otomatisasi", icon: Bot, lead: true, skills: ["AI Agent Development", "Workflow Automation", "Prompt Engineering"] },
   { title: "Bahasa pemrograman", icon: Code2, skills: ["Java", "JavaScript", "Python", "PHP"] },
   { title: "Pengembangan web", icon: Layers3, skills: ["HTML", "CSS", "Tailwind CSS", "Next.js", "Laravel"] },
   { title: "Backend & API", icon: GitBranch, skills: ["Spring Boot", "REST API", "API Integration", "API Testing"] },

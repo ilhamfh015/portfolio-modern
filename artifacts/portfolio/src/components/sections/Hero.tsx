@@ -40,7 +40,7 @@ export default function Hero() {
             <span className="text-primary">Hakim.</span>
           </motion.h1>
           <motion.p variants={fade} className="mt-7 max-w-2xl text-left text-lg leading-relaxed text-foreground/75 md:text-xl md:text-justify">
-            Mahasiswa Sistem Informasi dengan pengalaman dalam pengembangan aplikasi web, pengelolaan data, dan administrasi. Terbuka untuk peluang Software Developer maupun administrasi dan dukungan operasional, dengan bekal analisis, ketelitian, serta koordinasi.
+            Mahasiswa Sistem Informasi dengan pengalaman dalam pengembangan aplikasi web, pengelolaan data, administrasi, serta pemanfaatan AI Agent untuk analisis data. Terbuka untuk peluang Software Developer maupun administrasi dan dukungan operasional, dengan bekal analisis, ketelitian, serta koordinasi.
           </motion.p>
           <motion.div variants={fade} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2"><MapPin size={15} className="text-secondary" />Tasikmalaya</span>
