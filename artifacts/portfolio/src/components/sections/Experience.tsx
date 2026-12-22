@@ -44,6 +44,31 @@ const experienceGroups = [
         linkLabel: "Lihat sertifikat",
         points: [],
       },
+      {
+        role: "AI Agent for Data Analysis",
+        organization: "IBM SkillsBuild x Hacktiv8",
+        period: "22 Desember 2026",
+        icon: Award,
+        meta: "94,20 dari AI University Program",
+        href: "/sertifikat-ai-agent-for-data-analysis.pdf",
+        linkLabel: "Lihat sertifikat",
+      },
+      {
+        role: "IBM Classifying Data Using Granite",
+        organization: "Internal Data Flow",
+        period: "12 Desember 2026",
+        icon: ClipboardCheck,
+        href: "/sertifikat-ibm-classifying-data-granite.pdf",
+        linkLabel: "Lihat dokumen",
+      },
+      {
+        role: "Unleash Power AI Agents",
+        organization: "IBM Flag Program",
+        period: "Issued Passport 26",
+        icon: ClipboardCheck,
+        href: "/sertifikat-ibm-unleashing-ai-agents.pdf",
+        linkLabel:"Main Navigation Flow",
+      }
     ],
   },
   {
